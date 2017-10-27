@@ -22,3 +22,21 @@ node_modules/
 .git/
 js/vue.js
 ```
+
+If you have `make` available, this `Makefile` from [politician](https://github.com/politician) will be useful for building, starting and stopping the container.
+
+```Makefile
+SHELL=/bin/bash
+
+build:
+	docker build -t mermade/openapi-gui .
+
+start:
+	docker run --name openapi-gui -p 8080:3000 -d mermade/openapi-gui
+
+stop:
+	docker stop openapi-gui
+	docker rm openapi-gui
+
+.PHONY: build start stop
+```
