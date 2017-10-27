@@ -7,12 +7,17 @@ Here's a sample `Dockerfile` to get you started:
 ```Dockerfile
 FROM node:alpine
 LABEL maintainer="mike.ralphson@gmail.com" description="Visual editor for OpenAPI definitions"
-COPY . /app
-WORKDIR /app
 ENV NODE_ENV=production
+WORKDIR /app
+
+# install deps first (enables layer reuse)
+COPY package.json .
 RUN npm config set cache /tmp && npm i && rm -rf /tmp/*
+
+# now load the app source
+COPY . .
 EXPOSE 3000
-CMD node openapi-gui
+CMD [ "node", "openapi-gui" ]
 ```
 
 and a `.dockerignore`
@@ -32,7 +37,7 @@ build:
 	docker build -t mermade/openapi-gui .
 
 start:
-	docker run --name openapi-gui -p 8080:3000 -d mermade/openapi-gui
+	docker run --name openapi-gui -p 3000:3000 -d mermade/openapi-gui
 
 stop:
 	docker stop openapi-gui
