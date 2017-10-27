@@ -24,6 +24,7 @@ and a `.dockerignore`
 
 ```.gitignore
 node_modules/
+npm-debug.log
 .git/
 js/vue.js
 ```
