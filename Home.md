@@ -2,6 +2,6 @@
 
 At the moment this page is primarily here to try and help people find the project.
 
-* [Docker support](docker)
+* [Docker support](Docker)
 
 
