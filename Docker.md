@@ -1,6 +1,6 @@
 # Docker support
 
-You may (if you wish) run openapi-gui inside a Docker container (though this, and running `npm install`) are **not** necessary - you can simply point a web browser at a local copy of `index.html`.
+You may (if you wish) run OpenAPI-GUI inside a Docker container (though this, and running `npm install`) are **not** necessary - you can simply point a web browser at a local copy of `index.html`.
 
 Here's a sample `Dockerfile` to get you started:
 
